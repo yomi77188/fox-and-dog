@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>狐狸和小狗恋爱屋</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #fce4ec, #f8bbd0);
+      font-family: 'Arial', sans-serif;
+    }
+    #main {
+      display: none;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+
+  <div id="passwordPrompt" class="fixed inset-0 bg-white flex flex-col items-center justify-center z-50">
+    <h2 class="text-2xl mb-4 text-pink-600 font-bold">请输入访问密码</h2>
+    <input type="password" id="passwordInput" class="border p-2 rounded mb-2" placeholder="输入密码" />
+    <button onclick="checkPassword()" class="bg-pink-500 text-white px-4 py-2 rounded">进入</button>
+    <p id="errorMsg" class="text-red-500 mt-2 hidden">密码错误，请再试一次。</p>
+  </div>
+
+  <div id="main" class="text-center p-6">
+    <h1 class="text-4xl font-bold text-pink-700 mb-2">狐狸和小狗恋爱屋</h1>
+    <p class="text-xl text-pink-600 mb-6">“我们的小世界，藏着所有甜蜜的日常。”</p>
+    <div class="text-lg text-gray-800 mb-6" id="loveDays"></div>
+
+    <div class="space-x-4">
+      <a href="#" class="bg-pink-400 hover:bg-pink-500 text-white px-4 py-2 rounded shadow">进入日记</a>
+      <a href="#" class="bg-pink-400 hover:bg-pink-500 text-white px-4 py-2 rounded shadow">进入相册</a>
+    </div>
+  </div>
+
+  <script>
+    const password = "zycy-love1314";
+    function checkPassword() {
+      const input = document.getElementById("passwordInput").value;
+      const error = document.getElementById("errorMsg");
+      if (input === password) {
+        document.getElementById("passwordPrompt").style.display = "none";
+        document.getElementById("main").style.display = "block";
+      } else {
+        error.classList.remove("hidden");
+      }
+    }
+
+    // 计算在一起的天数
+    const startDate = new Date("2024-08-31");
+    const today = new Date();
+    const diffTime = Math.abs(today - startDate);
+    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+    document.getElementById("loveDays").innerText = `我们已经在一起 ${diffDays} 天啦 💗`;
+  </script>
+
+</body>
+</html>
